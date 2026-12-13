@@ -29,17 +29,27 @@ A small neural network does the driving, and ordinary code around it handles the
 
 Everything runs in plain NumPy and takes about a millisecond per decision.
 
-## How it was trained
+## How to train your own
 
-1. **A fast copy of the game.** The game's physics were rebuilt to run on a GPU, so thousands of cars can practise
-   at once, and checked against the real engine.
-2. **Reinforcement learning.** The driver learned with PPO, on many generated tracks, by racing against copies of
-   itself and against other drivers.
-3. **Separate smaller models.** Battery use, traffic prediction and spin recovery were each trained on their own.
-4. **Packing.** The weights are shrunk to low precision so that everything fits in one upload.
-5. **Testing.** A new version raced older ones in the real engine before being used.
+This is the outline of the method. The training code and simulator are not part of this repository, so you write
+these pieces yourself. You need the [game engine](https://github.com/siddharthahiremath/pitwall), Python, NumPy,
+PyTorch and ideally a recent GPU.
 
-The training code and simulator are not part of this repository.
+1. **Build a fast simulator.** Reinforcement learning needs a huge amount of driving. Rewrite the engine's physics
+   (grip, tyre wear, battery, DRS, walls and car contact) to step thousands of cars at once as PyTorch tensors.
+   Compare it step by step with the real engine until they agree.
+2. **Make many tracks.** Use the engine's track generator, and keep some tracks aside that are never trained on.
+3. **Decide what the driver sees and does.** It sees its own car, the shape of the road ahead and the cars nearby.
+   It picks steering, throttle or brake, battery use and DRS, each from a fixed set of levels.
+4. **Choose a small network.** It has to run in plain NumPy and fit in the upload. A small transformer works.
+5. **Train with PPO.** Run many races at once. Reward progress around the track, and penalise damage, contact and
+   leaving the road. Race the driver against copies of itself and against other drivers, including bad ones.
+6. **Add the other parts.** Write pit strategy and safety rules as ordinary code. Train small separate models for
+   jobs such as battery use, predicting other cars and recovering from spins.
+7. **Pack it into one file.** Store the weights as 8-bit integers, compress them, and include a NumPy copy of the
+   network. Check that it gives the same outputs as the PyTorch one.
+8. **Test in the real engine.** The simulator is only a copy. Run full-length races from both grid positions
+   against your previous version, and replace it only if the new one does better.
 
 ## History
 
@@ -63,3 +73,8 @@ All from December 2026. Only the current bot is included here.
 ## Credits
 
 The game, its physics and its rules are by [Siddhartha Hiremath](https://github.com/siddharthahiremath/pitwall).
+
+## Licence
+
+[MIT](LICENSE). You are free to use, modify and share the bot, including in your own entry. You must keep the
+copyright notice that credits Logan Vimalaraj: the comment at the top of `bot.py` and the `LICENSE` file.
