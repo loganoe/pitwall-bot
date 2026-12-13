@@ -53,15 +53,16 @@ PyTorch and ideally a recent GPU.
 
 ## History
 
-All from December 2026. Only the current bot is included here.
+All from December 2026. The four racer bots are in [`bots/`](bots) and upload the same way as `bot.py`. They are
+kept as they were, so they are weaker than the current bot.
 
 | Version | What changed |
 |---|---|
 | Hand-written bots | Where we started, built on sid's public "rocket" bot. |
-| racer-1 | Our first neural-network driver, trained with reinforcement learning. |
-| racer-2 | Better around slow and erratic cars. |
-| racer-3 | Better tyre management and qualifying. |
-| racer-4 | A new transformer network and a fuller race-strategy layer. |
+| [racer-1](bots/racer1.py) | Our first neural-network driver, trained with reinforcement learning. Older than the track-limits rule, so it picks up penalties. |
+| [racer-2](bots/racer2.py) | Better around slow and erratic cars. |
+| [racer-3](bots/racer3.py) | Better tyre management and qualifying. |
+| [racer-4](bots/racer4.py) | A new transformer network and a fuller race-strategy layer. |
 | Bitter | A new driver trained through self-play. |
 | Bitter 2 | Better teamwork in the pits and prediction of other cars. |
 | Bitter 3 | Learned battery use and improved tyre strategy. |
@@ -76,5 +77,5 @@ The game, its physics and its rules are by [Siddhartha Hiremath](https://github.
 
 ## Licence
 
-[MIT](LICENSE). You are free to use, modify and share the bot, including in your own entry. You must keep the
-copyright notice that credits Logan Vimalaraj: the comment at the top of `bot.py` and the `LICENSE` file.
+[MIT](LICENSE). You are free to use, modify and share these bots, including in your own entry. You must keep the
+copyright notice that credits Logan Vimalaraj: the comment at the top of each bot file and the `LICENSE` file.
